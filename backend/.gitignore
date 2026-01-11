@@ -1,0 +1,10 @@
+# Binaries
+modernpos
+modernpos.exe
+
+# Test files
+*.test
+
+# Coverage
+*.out
+

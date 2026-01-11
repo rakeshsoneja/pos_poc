@@ -1,0 +1,41 @@
+services:
+  # Backend Service
+  - type: web
+    name: modernpos-backend
+    env: go
+    plan: free
+    buildCommand: cd backend && go build -o modernpos
+    startCommand: ./modernpos
+    envVars:
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 5432
+      - key: DB_SSLMODE
+        value: require
+      - key: ALLOWED_ORIGINS
+        sync: false
+    healthCheckPath: /health
+
+  # Frontend Service
+  - type: web
+    name: modernpos-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+
+databases:
+  - name: modernpos-db
+    plan: free
+    databaseName: modernpos
+    user: modernpos
+
